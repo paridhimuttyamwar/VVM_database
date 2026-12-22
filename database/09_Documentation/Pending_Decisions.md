@@ -1,0 +1,10 @@
+# Pending decisions / sign-off before integration
+1. Confirm which frontend branch is authoritative. Main (October snapshot) has fewer screens than the December ZIP and deployed site. Coordinate merge of frontend separately; no frontend change included.
+2. Confirm approved reference names, optional legacy geography and free-text school normalization. No district-Prant mapping in scope.
+3. Confirm recipient snapshot/backfill, mentor limit, deadline boundary/timezone handling, class changes, resubmissions, assignment max marks and quiz manual grade rules. Current view uses mean normalized marks; newer UI caption mentions completion too. No discretion marks.
+4. Confirm leaderboard points sources, scope, tie rules and student privacy policy. Only student own rank enabled by default; broader student leaderboard list not approved. No automatic point generation.
+5. Confirm official winner source, cycle and top-three classes 6–11, INR 2000/mo, award duration, mandatory assignment identification, month cutoff, late/grace/empty-month rule, exceptions, and whether application is required. Proposed default holds missing or empty evidence. Zonal-only participant not eligible for national scheme. No program seeded as real.
+6. Confirm authorized beneficiary/guardian handling, vault and finance roles, review/verification, transaction evidence/reversal and retention policy. No live payment integration, bank data or credentials. Do not enable real workflow pending verification.
+7. Confirm admin approval, resource files/storage, password recovery, notification delivery and public admin registration policy. Forgot route newer demo disabled; no reset table or public admin creation.
+8. Run MySQL runtime suite, validate all query syntax and actual driver binding, ensure authorization and transactions in future backend, run frontend integration. No MySQL installed in authoring environment.
+Out of scope: alumni, expanded acknowledgements, structured PhD filter, subject-specific allocation, discretion marks, semester results, new reports/leaderboard behaviors not currently implemented, other meeting changes. 

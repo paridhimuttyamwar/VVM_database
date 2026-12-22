@@ -1,0 +1,13 @@
+[
+ {"name":"rank four rejected","sql":"INSERT INTO national_winners(participation_id,cycle_id,standard_id,national_rank,declared_on) VALUES(9002,9001,6,4,'2026-01-01')","reject":true},
+ {"name":"rank slot duplicate rejected","sql":"INSERT INTO national_winners(participation_id,cycle_id,standard_id,national_rank,declared_on) VALUES(9002,9001,6,1,'2026-01-01')","reject":true},
+ {"name":"class mismatch rejected","sql":"INSERT INTO national_winners(participation_id,cycle_id,standard_id,national_rank,declared_on) VALUES(9002,9001,7,2,'2026-01-01')","reject":true},
+ {"name":"zonal-only award rejected","sql":"INSERT INTO scholarship_awards(program_id,winner_participation_id,authorized_by,monthly_amount,starts_on,status,authorized_at) VALUES(9001,9002,9004,2000,'2026-01-01','active','2026-01-01')","reject":true},
+ {"name":"duplicate award month rejected","sql":"INSERT INTO scholarship_months(award_id,period_start,amount_due,status) VALUES(9001,'2026-01-01',2000,'pending')","reject":true},
+ {"name":"monthly evidence missing assignment","sql":"SELECT required_count,met_count FROM v_monthly_scholarship_status WHERE month_id=9001","expect":"2\t1"},
+ {"name":"approval refuses unmet work","query":"Scholarship/monthly_eligibility.sql:review_approve","params":{"actor_id":9004,"month_id":9001},"after":"SELECT status FROM scholarship_months WHERE month_id=9001","expect":"pending"},
+ {"name":"wrong beneficiary recorded attempt refused","query":"Scholarship/transactions.sql:record_attempt","params":{"actor_id":9004,"month_id":9002,"bank_detail_id":9002,"idempotency_key":"TEST-BAD"},"after":"SELECT COUNT(*) FROM scholarship_transactions","expect":"0"},
+ {"name":"record first bookkeeping attempt","query":"Scholarship/transactions.sql:record_attempt","params":{"actor_id":9004,"month_id":9002,"bank_detail_id":9001,"idempotency_key":"TEST-FIRST"},"after":"SELECT COUNT(*) FROM scholarship_transactions WHERE status='pending'","expect":"1"},
+ {"name":"duplicate pending attempt refused","query":"Scholarship/transactions.sql:record_attempt","params":{"actor_id":9004,"month_id":9002,"bank_detail_id":9001,"idempotency_key":"TEST-DUP"},"after":"SELECT COUNT(*) FROM scholarship_transactions WHERE status='pending'","expect":"1"},
+ {"name":"database uniqueness rejects second successful settlement","sql":"START TRANSACTION; UPDATE scholarship_transactions SET status='success',external_reference='TEST-SETTLED-A',settled_at='2026-02-01' WHERE idempotency_key='TEST-FIRST'; INSERT INTO scholarship_transactions(month_id,bank_detail_id,recorded_by,idempotency_key,external_reference,amount,currency,status,recorded_at,settled_at) VALUES(9002,9001,9004,'TEST-DUP-SUCCESS','TEST-SETTLED-B',2000,'INR','success','2026-02-01','2026-02-01')","reject":true}
+]

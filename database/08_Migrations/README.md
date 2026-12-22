@@ -1,0 +1,4 @@
+# Schema migration history
+Version 001 is the initial empty-database baseline, defined by ../bootstrap.sql and its ordered schema files. There is no earlier deployed relational database to migrate from and no incremental SQL migration to execute yet.
+
+On a future frontend change: create an incrementally numbered migration such as 002_change_name.sql, document prerequisites and forward/rollback or recovery steps, validate against a separate copy with protected synthetic data, and update the fresh-install baseline and changelog together. Apply only migrations newer than the environment's recorded version, once; do not run bootstrap on an existing database. The deployment team must record successful version application and backups in its approved migration tool. Never import browser localStorage credentials or demo data automatically.
