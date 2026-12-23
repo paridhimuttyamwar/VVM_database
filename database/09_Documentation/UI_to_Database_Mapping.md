@@ -2,7 +2,6 @@
 
 **Updated:** 23 December 2026  
 **Database baseline:** 0995933a94ed31b89b246b10959aae8b0d28ec21, `database` branch  
-**Scope:** December frontend ZIP and prior demo review, plus the approved scholarship schema extension. This is not a claim that the frontend is already connected or that every endpoint has been implemented.
 
 **How to read the mapping:** Each row identifies the page, the data/actions it needs, its database tables/views and the named SQL templates in `database/02_Queries/<Module>/`. A named query is a prepared template, not a standalone API. The backend must enforce the authenticated actor, role, validation and transaction boundaries. Public registration/reference and account lookup are the limited exceptions. Read more in [database README](../README.md).
 
