@@ -128,13 +128,3 @@ The storage service, upload/download APIs, file inspection, authorized temporary
 
 Dashboard/report queries aggregate these data and tables. Verify expected counts and calculations in native MySQL before declaring UI parity.
 
-## 5. Testing status and pending integration
-
-- Schema inventory: **47 tables, 89 FK definitions, 9 views, 47 query files, 187 named SQL statements**; static checker passed.
-- Filter logic: **318 passed, 0 failed** in SQLite compatibility mode using representative on/off filter combinations, not native MySQL or exhaustive data values.
-- Pending: native MySQL schema and runtime verification, full CRUD and calculation audit, actual backend authorization/transactions, performance, file access, UI binding/reset behavior and end-to-end tests.
-- No wider peer leaderboard exposure, automatic points award rules, structured mentor PhD/subject filters, alumni additions or other unimplemented meeting requirements were added. Mentor expertise remains free-text. Student global search is currently title-only with a limited set of entity types.
-- Scholarship extension remains database bookkeeping only; official eligibility, award duration, evidence and access policy require review. No real transactions or full bank information are included.
-
-See [Filter_Audit_Report.md](Filter_Audit_Report.md) for regression detail and [tests/database/README.md](../../tests/database/README.md) for local testing. Future frontend changes must update this mapping, SQL, migration (if required) and test cases together.
-
