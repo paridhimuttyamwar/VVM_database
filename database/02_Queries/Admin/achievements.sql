@@ -5,8 +5,11 @@
 -- See database/README.md for binding, permissions and transaction contracts.
 
 -- name: list
--- Student identifier and verification.
-SELECT a.*,u.public_id,u.first_name,u.last_name FROM achievements a JOIN users u ON u.user_id=a.student_id ORDER BY achievement_date DESC;
+-- Optional type and literal student/title search.
+SELECT a.*,u.public_id,u.first_name,u.last_name FROM achievements a JOIN users u ON u.user_id=a.student_id WHERE 1=1
+AND (:type IS NULL OR a.type=:type)
+AND (:search IS NULL OR LOCATE(LOWER(:search),LOWER(CONCAT_WS(' ', u.first_name, u.last_name, a.title))) > 0)
+ORDER BY achievement_date DESC,a.achievement_id DESC;
 
 -- name: create
 -- Pending verification, do not generate certificates.

@@ -36,6 +36,7 @@ CREATE TABLE mentors (
   education VARCHAR(200) NULL,
   institution VARCHAR(200) NULL,
   expertise VARCHAR(255) NULL,
+  district VARCHAR(100) NULL,
   city VARCHAR(100) NULL,
   bio TEXT NULL,
   prant_id BIGINT UNSIGNED NULL,

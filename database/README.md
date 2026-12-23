@@ -1,5 +1,5 @@
-# Srijan relational database — development baseline (v001)
-Target: MySQL 8.0.16+ (MySQL 8.4 LTS is suitable for team verification), InnoDB, utf8mb4. This is database-only SQL; it is not a backend, a live database or a payment integration. Current frontend is unchanged. SQL runtime validation remains pending on a disposable MySQL instance; the static inventory and FK checks have passed.
+# Srijan relational database — development baseline (v002)
+Target: MySQL 8.0.16+ (MySQL 8.4 LTS is suitable for team verification), InnoDB, utf8mb4. This is database-only SQL; it is not a backend, a live database or a payment integration. Current frontend is unchanged. Static inventory/FK checks and 318 SELECT filter regression cases (SQLite compatibility mode) passed; native MySQL runtime validation remains pending.
 
 ## Setup (new empty local database)
 1. Install or use a team-approved MySQL server and client. Create a separate local development database with an appropriately scoped account; do not use a production account. Example from the MySQL client: `CREATE DATABASE srijan_dev CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;` (only if the name does not exist).
@@ -13,6 +13,7 @@ Target: MySQL 8.0.16+ (MySQL 8.4 LTS is suitable for team verification), InnoDB,
 5. For tests, see [../tests/database/README.md](../tests/database/README.md). Never point tests at a production server.
 
 ## Binding and backend integration
+See [filter audit and parameter contract](09_Documentation/Filter_Audit_Report.md). New optional filters must be bound explicitly as SQL NULL when unselected. Existing v001 installations require migration 002; fresh bootstrap already includes it.
 Each query heading `-- name: ...` identifies one statement. Parameters such as `:actor_id` are placeholders, not MySQL CLI syntax. Use a database driver that supports named placeholders (e.g. mysql2 with namedPlaceholders enabled), or convert to positional parameters using a maintained query loader and pass corresponding values; do not concatenate strings or substitute raw request values. Example Node backend usage (not an existing backend):
 ```js
 const [rows] = await conn.execute(
@@ -36,4 +37,4 @@ No direct browser connection to MySQL. Backend must resolve a nonexpired session
 - SQL FK/unique/CHECK constraints cover local invariants. Role/authorization context, exact source validity, cross-table maxima, transactional locks, complete evidence, app-side file access, state-transition validation and confidentiality remain backend integration requirements. Do not grant unrestricted production writes.
 
 ## Report and future changes
-See [Design report](09_Documentation/Database_Design_Report.md), [page mapping](09_Documentation/UI_to_Database_Mapping.md), [ERD](09_Documentation/ER_Diagram.mmd), [pending decisions](09_Documentation/Pending_Decisions.md), [changelog](09_Documentation/Schema_and_Migration_Changelog.md). Baseline is the deployed-site evidence and newer uploaded ZIP, whereas GitHub main was older. Coordinate frontend update before integration. Keep tests outside database/. Procedures/triggers are intentionally omitted; cross-row rules use controlled transactions, as documented. Add future migrations with explicit dependency, tests and updated mapping. No live data has been created.
+See [Filter audit and regression report](09_Documentation/Filter_Audit_Report.md) for the v002 changes and pending checks. Baseline is the deployed-site evidence and newer uploaded ZIP, whereas GitHub main was older. Coordinate frontend update before integration. Keep tests outside database/. Procedures/triggers are intentionally omitted; cross-row rules use controlled transactions, as documented. Add future migrations with explicit dependency, tests and updated mapping. No live data has been created.

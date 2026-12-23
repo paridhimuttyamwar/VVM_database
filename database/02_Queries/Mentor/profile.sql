@@ -10,4 +10,4 @@ SELECT m.*,u.public_id,u.first_name,u.last_name,u.email,u.phone,u.photo_file_id 
 
 -- name: save_profile
 -- Editable own fields.
-UPDATE mentors SET education=:education,institution=:institution,expertise=:expertise,city=:city,bio=:bio,prant_id=:prant_id,state_id=:state_id WHERE mentor_id=:actor_id;
+UPDATE mentors SET education=:education,institution=:institution,expertise=:expertise,district=:district,city=:city,bio=:bio,prant_id=:prant_id,state_id=:state_id WHERE mentor_id=:actor_id;

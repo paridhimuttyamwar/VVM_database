@@ -41,8 +41,8 @@ VALUES(:new_user_id,:school_id,:standard_id,:prant_id,:state_id,:section,:distri
 
 -- name: create_mentor_profile
 -- Use newly inserted mentor ID.
-INSERT INTO mentors(mentor_id,prant_id,state_id,education,institution,expertise,city,bio)
-VALUES(:new_user_id,:prant_id,:state_id,:education,:institution,:expertise,:city,:bio);
+INSERT INTO mentors(mentor_id,prant_id,state_id,education,institution,expertise,district,city,bio)
+VALUES(:new_user_id,:prant_id,:state_id,:education,:institution,:expertise,:district,:city,:bio);
 
 -- name: accept_terms
 -- Same registration transaction; accepted terms version from server configuration.

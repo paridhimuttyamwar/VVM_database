@@ -5,13 +5,15 @@
 -- See database/README.md for binding, permissions and transaction contracts.
 
 -- name: list_assignments
--- Own assignment filter and counts.
+-- Own assignments; class, status, search combined before pagination.
 SELECT a.assignment_id,a.title,s.name AS subject,a.standard_id,a.due_at,a.max_marks,a.status,
 (SELECT COUNT(*) FROM v_assignment_status v WHERE v.assignment_id=a.assignment_id) AS recipients,
 (SELECT COUNT(*) FROM v_assignment_status v WHERE v.assignment_id=a.assignment_id AND v.submission_id IS NOT NULL) AS submitted
 FROM assignments a JOIN subjects s USING(subject_id) WHERE a.mentor_id=:actor_id
-AND (:standard_id IS NULL OR a.standard_id=:standard_id) AND (:status IS NULL OR a.status=:status)
-ORDER BY a.created_at DESC LIMIT :limit OFFSET :offset;
+AND (:standard_id IS NULL OR a.standard_id=:standard_id)
+AND (:status IS NULL OR a.status=:status)
+AND (:search IS NULL OR LOCATE(LOWER(:search),LOWER(CONCAT_WS(' ', a.title, s.name))) > 0)
+ORDER BY a.created_at DESC,a.assignment_id DESC LIMIT :limit OFFSET :offset;
 
 -- name: create_assignment
 -- Return insert ID; validate future deadline positive marks; mandatory flag finance policy only, defaults false.

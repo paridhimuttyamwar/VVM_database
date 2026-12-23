@@ -5,8 +5,13 @@
 -- See database/README.md for binding, permissions and transaction contracts.
 
 -- name: assignments_list
--- Optional assignment ID, status and subject filters.
-SELECT v.*,a.description,s.name AS subject FROM v_assignment_status v JOIN assignments a USING(assignment_id) JOIN subjects s ON s.subject_id=v.subject_id WHERE v.student_id=:actor_id AND (:assignment_id IS NULL OR v.assignment_id=:assignment_id) AND (:work_status IS NULL OR v.work_status=:work_status) ORDER BY v.due_at;
+-- Own recipient; optional detail ID, work status, subject and literal search.
+SELECT v.*,a.description,s.name AS subject FROM v_assignment_status v JOIN assignments a USING(assignment_id) JOIN subjects s ON s.subject_id=v.subject_id WHERE v.student_id=:actor_id
+AND (:assignment_id IS NULL OR v.assignment_id=:assignment_id)
+AND (:work_status IS NULL OR v.work_status=:work_status)
+AND (:subject_id IS NULL OR v.subject_id=:subject_id)
+AND (:search IS NULL OR LOCATE(LOWER(:search),LOWER(CONCAT_WS(' ', v.title, s.name))) > 0)
+ORDER BY v.due_at,v.assignment_id;
 
 -- name: assignment_files
 -- Only recipient; backend signs on authorized read.

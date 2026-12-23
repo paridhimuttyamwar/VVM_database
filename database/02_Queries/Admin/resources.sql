@@ -5,8 +5,12 @@
 -- See database/README.md for binding, permissions and transaction contracts.
 
 -- name: list
--- Admin authorized list, with owner.
-SELECT r.resource_id,r.title,r.type,r.standard_id,r.subject_id,r.status,r.file_id,r.created_at,u.public_id AS uploader FROM resources r JOIN users u ON u.user_id=r.uploaded_by ORDER BY r.created_at DESC;
+-- Filter by uploader role, exact resource type and literal title/subject/uploader/file search.
+SELECT r.resource_id,r.title,r.type,r.standard_id,r.subject_id,r.status,r.file_id,r.created_at,u.public_id AS uploader FROM resources r JOIN users u ON u.user_id=r.uploaded_by JOIN subjects s USING(subject_id) LEFT JOIN files f USING(file_id) WHERE 1=1
+AND (:source_role IS NULL OR u.role=:source_role)
+AND (:type IS NULL OR r.type=:type OR (:type='document' AND r.type='notes'))
+AND (:search IS NULL OR LOCATE(LOWER(:search),LOWER(CONCAT_WS(' ', r.title, s.name, u.first_name, u.last_name, u.public_id, f.original_name))) > 0)
+ORDER BY r.created_at DESC,r.resource_id DESC;
 
 -- name: create
 -- Own admin resource; validate content and file ownership.

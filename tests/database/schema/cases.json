@@ -1,0 +1,12 @@
+[
+ {"name":"duplicate public ID rejected","sql":"INSERT INTO users(public_id,role,first_name,last_name,email,password_hash,status,created_at,updated_at) VALUES('TEST-S1','student','A','B','duplicate@example.invalid','NOT_A_LOGIN_HASH','active',UTC_TIMESTAMP(),UTC_TIMESTAMP())","reject":true},
+ {"name":"duplicate email rejected","sql":"INSERT INTO users(public_id,role,first_name,last_name,email,password_hash,status,created_at,updated_at) VALUES('TEST-NEW','student','A','B','sample1@example.invalid','NOT_A_LOGIN_HASH','active',UTC_TIMESTAMP(),UTC_TIMESTAMP())","reject":true},
+ {"name":"student cannot have mentor profile","sql":"INSERT INTO mentors(mentor_id) VALUES(9001)","reject":true},
+ {"name":"missing FK rejected","sql":"INSERT INTO mentors(mentor_id) VALUES(99999999)","reject":true},
+ {"name":"duplicate active allocation rejected","sql":"INSERT INTO mentor_assignments(student_id,mentor_id,assigned_at) VALUES(9001,9003,UTC_TIMESTAMP())","reject":true},
+ {"name":"unassigned submission rejected","sql":"INSERT INTO submissions(assignment_id,student_id,answer,submitted_at,first_submitted_at,updated_at) VALUES(9001,9002,'test',UTC_TIMESTAMP(),UTC_TIMESTAMP(),UTC_TIMESTAMP())","reject":true},
+ {"name":"negative grade rejected","sql":"UPDATE evaluations SET marks=-1 WHERE evaluation_id=9001","reject":true},
+ {"name":"option outside 1–4 rejected","sql":"INSERT INTO quiz_options(question_id,option_text,display_order,is_correct) VALUES(9001,'E',5,0)","reject":true},
+ {"name":"quiz option mismatch rejected","sql":"UPDATE quiz_answers SET option_id=9005 WHERE attempt_id=9001 AND question_id=9001","reject":true},
+ {"name":"repeat attempt rejected","sql":"INSERT INTO quiz_attempts(quiz_id,student_id,score_source) VALUES(9001,9001,'mentor')","reject":true}
+]

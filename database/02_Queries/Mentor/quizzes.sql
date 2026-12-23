@@ -5,8 +5,10 @@
 -- See database/README.md for binding, permissions and transaction contracts.
 
 -- name: list_quizzes
--- Own headers with derived max marks.
-SELECT q.quiz_id,q.title,q.subject_id,q.standard_id,q.due_at,q.status,t.max_marks FROM quizzes q JOIN v_quiz_totals t USING(quiz_id) WHERE q.mentor_id=:actor_id ORDER BY q.created_at DESC;
+-- Own quizzes; optional class.
+SELECT q.quiz_id,q.title,q.subject_id,q.standard_id,q.due_at,q.status,t.max_marks FROM quizzes q JOIN v_quiz_totals t USING(quiz_id) WHERE q.mentor_id=:actor_id
+AND (:standard_id IS NULL OR q.standard_id=:standard_id)
+ORDER BY q.created_at DESC,q.quiz_id DESC;
 
 -- name: create_quiz
 -- Create header; no commit until validated options and recipient snapshot.

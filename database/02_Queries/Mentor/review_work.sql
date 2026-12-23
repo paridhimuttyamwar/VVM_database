@@ -5,8 +5,13 @@
 -- See database/README.md for binding, permissions and transaction contracts.
 
 -- name: review_list
--- Select only owner work.
-SELECT v.*,u.first_name,u.last_name,u.public_id FROM v_assignment_status v JOIN users u ON u.user_id=v.student_id WHERE v.mentor_id=:actor_id AND v.submission_id IS NOT NULL ORDER BY v.submitted_at DESC;
+-- Own submitted work only; class, assignment, status and optional focused submission.
+SELECT v.*,u.first_name,u.last_name,u.public_id FROM v_assignment_status v JOIN users u ON u.user_id=v.student_id WHERE v.mentor_id=:actor_id AND v.submission_id IS NOT NULL
+AND (:standard_id IS NULL OR v.standard_id=:standard_id)
+AND (:assignment_id IS NULL OR v.assignment_id=:assignment_id)
+AND (:work_status IS NULL OR v.work_status=:work_status)
+AND (:submission_id IS NULL OR v.submission_id=:submission_id)
+ORDER BY v.submitted_at DESC,v.submission_id DESC;
 
 -- name: review_files
 -- Metadata only; backend authorizes private object download.

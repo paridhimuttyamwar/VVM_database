@@ -5,8 +5,11 @@
 -- See database/README.md for binding, permissions and transaction contracts.
 
 -- name: program_list
--- Current cards/configured programs, not demo money.
-SELECT * FROM scholarship_programs ORDER BY created_at DESC;
+-- Optional program status and literal title/eligibility search. Read only.
+SELECT * FROM scholarship_programs WHERE 1=1
+AND (:status IS NULL OR status=:status)
+AND (:search IS NULL OR LOCATE(LOWER(:search),LOWER(CONCAT_WS(' ', title, eligibility_text))) > 0)
+ORDER BY created_at DESC,program_id DESC;
 
 -- name: review_applications
 -- Authorized student name and application status.
